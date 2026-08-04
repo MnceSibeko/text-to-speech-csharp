@@ -34,6 +34,7 @@ namespace text_to_speech_csharp
             btnResume = new Button();
             txtInput = new TextBox();
             btnSave = new Button();
+            btnClearText = new Button();
             SuspendLayout();
             // 
             // btnSpeak
@@ -85,11 +86,21 @@ namespace text_to_speech_csharp
             btnSave.UseVisualStyleBackColor = true;
             btnSave.Click += btnSave_Click;
             // 
+            // btnClearText
+            // 
+            btnClearText.Location = new Point(320, 325);
+            btnClearText.Name = "btnClearText";
+            btnClearText.Size = new Size(94, 29);
+            btnClearText.TabIndex = 6;
+            btnClearText.Text = "Clear";
+            btnClearText.UseVisualStyleBackColor = true;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnClearText);
             Controls.Add(btnSave);
             Controls.Add(txtInput);
             Controls.Add(btnResume);
@@ -112,5 +123,6 @@ namespace text_to_speech_csharp
         private Button btnResume;
         private TextBox txtInput;
         private Button btnSave;
+        private Button btnClearText;
     }
 }

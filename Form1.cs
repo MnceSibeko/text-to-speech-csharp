@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Windows.Forms;
 using System.Speech.Synthesis;
 
@@ -14,9 +15,10 @@ namespace text_to_speech_csharp
             btnSpeak.Click += btnSpeak_Click;
             btnPause.Click += btnPause_Click;
             btnResume.Click += btnResume_Click;
-            btnSave .Click += btnSave_Click;
+            btnSave.Click += btnSave_Click;
         }
 
+        // Speak/Play the audio out loud through my computer speakers
         private void btnSpeak_Click(object sender, EventArgs e)
         {
             synth.SpeakAsyncCancelAll();
@@ -31,6 +33,7 @@ namespace text_to_speech_csharp
             }
         }
 
+        // Pause the audio
         private void btnPause_Click(object sender, EventArgs e)
         {
             if (synth.State == SynthesizerState.Speaking)
@@ -39,6 +42,7 @@ namespace text_to_speech_csharp
             }
         }
 
+        // If there is a pause, resume the audio
         private void btnResume_Click(object sender, EventArgs e)
         {
             if (synth.State == SynthesizerState.Paused)
@@ -52,26 +56,34 @@ namespace text_to_speech_csharp
 
         }
 
+        // Save the audio file
         private void btnSave_Click(object sender, EventArgs e)
         {
             if (!string.IsNullOrWhiteSpace(txtInput.Text))
             {
-                using (SaveFileDialog saveFileDialog = new SaveFileDialog())
+                MessageBox.Show("Please enter some text to save.", "Input Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Open a SaveFileDialog to allow the user to choose where to save the audio file
+            using (SaveFileDialog saveFileDialog = new SaveFileDialog())
+            {
+                saveFileDialog.Filter = "WAV files (*.wav)|*.wav|All files (*.*)|*.*";
+                saveFileDialog.Title = "Save Speech as WAV File";
+                if (saveFileDialog.ShowDialog() == DialogResult.OK)
                 {
-                    saveFileDialog.Filter = "WAV files (*.wav)|*.wav|All files (*.*)|*.*";
-                    saveFileDialog.Title = "Save Speech as WAV File";
-                    if (saveFileDialog.ShowDialog() == DialogResult.OK)
+                    try
                     {
                         synth.SetOutputToWaveFile(saveFileDialog.FileName);
                         synth.Speak(txtInput.Text);
                         synth.SetOutputToDefaultAudioDevice();
                         MessageBox.Show("Speech saved successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"An error occurred while saving the speech: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
                 }
-            }
-            else
-            {
-                MessageBox.Show("Please enter some text to save.", "Input Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
     }
