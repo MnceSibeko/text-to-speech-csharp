@@ -33,6 +33,7 @@ namespace text_to_speech_csharp
             btnPause = new Button();
             btnResume = new Button();
             txtInput = new TextBox();
+            btnSave = new Button();
             SuspendLayout();
             // 
             // btnSpeak
@@ -74,11 +75,22 @@ namespace text_to_speech_csharp
             txtInput.TabIndex = 4;
             txtInput.TextChanged += txtInput_TextChanged;
             // 
+            // btnSave
+            // 
+            btnSave.Location = new Point(179, 325);
+            btnSave.Name = "btnSave";
+            btnSave.Size = new Size(94, 29);
+            btnSave.TabIndex = 5;
+            btnSave.Text = "Save";
+            btnSave.UseVisualStyleBackColor = true;
+            btnSave.Click += btnSave_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnSave);
             Controls.Add(txtInput);
             Controls.Add(btnResume);
             Controls.Add(btnPause);
@@ -99,5 +111,6 @@ namespace text_to_speech_csharp
         private Button btnPause;
         private Button btnResume;
         private TextBox txtInput;
+        private Button btnSave;
     }
 }
