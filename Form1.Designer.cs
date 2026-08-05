@@ -94,6 +94,7 @@ namespace text_to_speech_csharp
             btnClearText.TabIndex = 6;
             btnClearText.Text = "Clear";
             btnClearText.UseVisualStyleBackColor = true;
+            btnClearText.Click += btnClearText_Click;
             // 
             // Form1
             // 

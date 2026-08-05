@@ -86,5 +86,15 @@ namespace text_to_speech_csharp
                 }
             }
         }
+
+        private void btnClearText_Click(object sender, EventArgs e)
+        {
+            if (synth.State == SynthesizerState.Speaking)
+            {
+                synth.Pause();
+            }
+            txtInput.Clear();
+            MessageBox.Show("Text cleared.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }
