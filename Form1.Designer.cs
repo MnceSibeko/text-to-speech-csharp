@@ -35,11 +35,14 @@ namespace text_to_speech_csharp
             txtInput = new TextBox();
             btnSave = new Button();
             btnClearText = new Button();
+            trackSpeed = new TrackBar();
+            label1 = new Label();
+            ((System.ComponentModel.ISupportInitialize)trackSpeed).BeginInit();
             SuspendLayout();
             // 
             // btnSpeak
             // 
-            btnSpeak.Location = new Point(179, 270);
+            btnSpeak.Location = new Point(180, 405);
             btnSpeak.Name = "btnSpeak";
             btnSpeak.Size = new Size(94, 29);
             btnSpeak.TabIndex = 1;
@@ -49,7 +52,7 @@ namespace text_to_speech_csharp
             // 
             // btnPause
             // 
-            btnPause.Location = new Point(320, 270);
+            btnPause.Location = new Point(321, 405);
             btnPause.Name = "btnPause";
             btnPause.Size = new Size(94, 29);
             btnPause.TabIndex = 2;
@@ -59,7 +62,7 @@ namespace text_to_speech_csharp
             // 
             // btnResume
             // 
-            btnResume.Location = new Point(460, 270);
+            btnResume.Location = new Point(461, 405);
             btnResume.Name = "btnResume";
             btnResume.Size = new Size(94, 29);
             btnResume.TabIndex = 3;
@@ -72,13 +75,13 @@ namespace text_to_speech_csharp
             txtInput.Location = new Point(166, 48);
             txtInput.Multiline = true;
             txtInput.Name = "txtInput";
-            txtInput.Size = new Size(397, 195);
+            txtInput.Size = new Size(397, 326);
             txtInput.TabIndex = 4;
             txtInput.TextChanged += txtInput_TextChanged;
             // 
             // btnSave
             // 
-            btnSave.Location = new Point(179, 325);
+            btnSave.Location = new Point(180, 460);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(94, 29);
             btnSave.TabIndex = 5;
@@ -88,7 +91,7 @@ namespace text_to_speech_csharp
             // 
             // btnClearText
             // 
-            btnClearText.Location = new Point(320, 325);
+            btnClearText.Location = new Point(321, 460);
             btnClearText.Name = "btnClearText";
             btnClearText.Size = new Size(94, 29);
             btnClearText.TabIndex = 6;
@@ -96,11 +99,32 @@ namespace text_to_speech_csharp
             btnClearText.UseVisualStyleBackColor = true;
             btnClearText.Click += btnClearText_Click;
             // 
+            // trackSpeed
+            // 
+            trackSpeed.LargeChange = 2;
+            trackSpeed.Location = new Point(569, 74);
+            trackSpeed.Minimum = -10;
+            trackSpeed.Name = "trackSpeed";
+            trackSpeed.Size = new Size(202, 56);
+            trackSpeed.TabIndex = 7;
+            trackSpeed.Scroll += trackSpeed_Scroll;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(620, 48);
+            label1.Name = "label1";
+            label1.Size = new Size(100, 20);
+            label1.TabIndex = 8;
+            label1.Text = "Adjust Speed:";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(921, 539);
+            Controls.Add(label1);
+            Controls.Add(trackSpeed);
             Controls.Add(btnClearText);
             Controls.Add(btnSave);
             Controls.Add(txtInput);
@@ -109,6 +133,7 @@ namespace text_to_speech_csharp
             Controls.Add(btnSpeak);
             Name = "Form1";
             Text = "Form1";
+            ((System.ComponentModel.ISupportInitialize)trackSpeed).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -125,5 +150,7 @@ namespace text_to_speech_csharp
         private TextBox txtInput;
         private Button btnSave;
         private Button btnClearText;
+        private TrackBar trackSpeed;
+        private Label label1;
     }
 }

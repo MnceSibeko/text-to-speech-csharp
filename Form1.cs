@@ -1,7 +1,8 @@
 using System;
 using System.IO;
-using System.Windows.Forms;
 using System.Speech.Synthesis;
+using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace text_to_speech_csharp
 {
@@ -16,6 +17,8 @@ namespace text_to_speech_csharp
             btnPause.Click += btnPause_Click;
             btnResume.Click += btnResume_Click;
             btnSave.Click += btnSave_Click;
+
+            synth.Rate = trackSpeed.Value;
         }
 
         // Speak/Play the audio out loud through my computer speakers
@@ -25,6 +28,8 @@ namespace text_to_speech_csharp
 
             if (!string.IsNullOrWhiteSpace(txtInput.Text))
             {
+                synth.Resume();
+                synth.Rate = trackSpeed.Value;
                 synth.SpeakAsync(txtInput.Text);
             }
             else
@@ -48,22 +53,20 @@ namespace text_to_speech_csharp
             if (synth.State == SynthesizerState.Paused)
             {
                 synth.Resume();
+                synth.Rate = trackSpeed.Value;
             }
         }
 
         private void txtInput_TextChanged(object sender, EventArgs e)
         {
-
+            Console.WriteLine("New Text: " + txtInput.Text);
         }
 
         // Save the audio file
         private void btnSave_Click(object sender, EventArgs e)
         {
-            if (!string.IsNullOrWhiteSpace(txtInput.Text))
-            {
-                MessageBox.Show("Please enter some text to save.", "Input Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            if (string.IsNullOrWhiteSpace(txtInput.Text))
                 return;
-            }
 
             // Open a SaveFileDialog to allow the user to choose where to save the audio file
             using (SaveFileDialog saveFileDialog = new SaveFileDialog())
@@ -72,20 +75,29 @@ namespace text_to_speech_csharp
                 saveFileDialog.Title = "Save Speech as WAV File";
                 if (saveFileDialog.ShowDialog() == DialogResult.OK)
                 {
-                    try
+                    // Create a separate, temporary synthesizer instance 
+                    // so it doesn't conflict with your active playback/pause state!
+                    using (SpeechSynthesizer fileSynth = new SpeechSynthesizer())
                     {
-                        synth.SetOutputToWaveFile(saveFileDialog.FileName);
-                        synth.Speak(txtInput.Text);
-                        synth.SetOutputToDefaultAudioDevice();
-                        MessageBox.Show("Speech saved successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        // Copy the current speed from your TrackBar
+                        fileSynth.Rate = trackSpeed.Value;
+
+                        // Redirect output from sound card to the target file
+                        fileSynth.SetOutputToWaveFile(saveFileDialog.FileName);
+
+                        // Use synchronous Speak() here so the file finishes writing completely 
+                        // before the 'using' block disposes the synthesizer instance
+                        fileSynth.Speak(txtInput.Text);
+
+                        // Reset output stream just as good practice
+                        fileSynth.SetOutputToNull();
                     }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show($"An error occurred while saving the speech: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
+
+                    MessageBox.Show("Audio saved successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
         }
+        
 
         private void btnClearText_Click(object sender, EventArgs e)
         {
@@ -95,6 +107,11 @@ namespace text_to_speech_csharp
             }
             txtInput.Clear();
             MessageBox.Show("Text cleared.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void trackSpeed_Scroll(object sender, EventArgs e)
+        {
+            synth.Rate = trackSpeed.Value;
         }
     }
 }
