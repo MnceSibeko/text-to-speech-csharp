@@ -37,6 +37,8 @@ namespace text_to_speech_csharp
             btnClearText = new Button();
             trackSpeed = new TrackBar();
             label1 = new Label();
+            btnRefresh = new Button();
+            listView1 = new ListView();
             ((System.ComponentModel.ISupportInitialize)trackSpeed).BeginInit();
             SuspendLayout();
             // 
@@ -102,7 +104,7 @@ namespace text_to_speech_csharp
             // trackSpeed
             // 
             trackSpeed.LargeChange = 2;
-            trackSpeed.Location = new Point(569, 74);
+            trackSpeed.Location = new Point(602, 74);
             trackSpeed.Minimum = -10;
             trackSpeed.Name = "trackSpeed";
             trackSpeed.Size = new Size(202, 56);
@@ -112,17 +114,37 @@ namespace text_to_speech_csharp
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(620, 48);
+            label1.Location = new Point(653, 48);
             label1.Name = "label1";
             label1.Size = new Size(100, 20);
             label1.TabIndex = 8;
             label1.Text = "Adjust Speed:";
             // 
+            // btnRefresh
+            // 
+            btnRefresh.Location = new Point(822, 58);
+            btnRefresh.Name = "btnRefresh";
+            btnRefresh.Size = new Size(94, 56);
+            btnRefresh.TabIndex = 9;
+            btnRefresh.Text = "⟳";
+            btnRefresh.UseVisualStyleBackColor = true;
+            btnRefresh.Click += btnRefresh_Click;
+            // 
+            // listView1
+            // 
+            listView1.Location = new Point(602, 127);
+            listView1.Name = "listView1";
+            listView1.Size = new Size(202, 203);
+            listView1.TabIndex = 10;
+            listView1.UseCompatibleStateImageBehavior = false;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(921, 539);
+            ClientSize = new Size(1085, 539);
+            Controls.Add(listView1);
+            Controls.Add(btnRefresh);
             Controls.Add(label1);
             Controls.Add(trackSpeed);
             Controls.Add(btnClearText);
@@ -152,5 +174,7 @@ namespace text_to_speech_csharp
         private Button btnClearText;
         private TrackBar trackSpeed;
         private Label label1;
+        private Button btnRefresh;
+        private ListView listView1;
     }
 }

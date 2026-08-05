@@ -97,7 +97,7 @@ namespace text_to_speech_csharp
                 }
             }
         }
-        
+
 
         private void btnClearText_Click(object sender, EventArgs e)
         {
@@ -112,6 +112,11 @@ namespace text_to_speech_csharp
         private void trackSpeed_Scroll(object sender, EventArgs e)
         {
             synth.Rate = trackSpeed.Value;
+        }
+
+        private void btnRefresh_Click(object sender, EventArgs e)
+        {
+            btnSpeak_Click(sender, e);
         }
     }
 }
