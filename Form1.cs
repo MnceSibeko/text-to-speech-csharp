@@ -18,6 +18,8 @@ namespace text_to_speech_csharp
             btnResume.Click += btnResume_Click;
             btnSave.Click += btnSave_Click;
 
+            LoadInstalledVoices();
+
             synth.Rate = trackSpeed.Value;
         }
 
@@ -75,21 +77,18 @@ namespace text_to_speech_csharp
                 saveFileDialog.Title = "Save Speech as WAV File";
                 if (saveFileDialog.ShowDialog() == DialogResult.OK)
                 {
-                    // Create a separate, temporary synthesizer instance 
-                    // so it doesn't conflict with your active playback/pause state!
                     using (SpeechSynthesizer fileSynth = new SpeechSynthesizer())
                     {
-                        // Copy the current speed from your TrackBar
                         fileSynth.Rate = trackSpeed.Value;
+                        if (cmbVoices.SelectedItem != null)
+                        {
+                            fileSynth.SelectVoice(cmbVoices.SelectedItem.ToString());
+                        }
 
-                        // Redirect output from sound card to the target file
                         fileSynth.SetOutputToWaveFile(saveFileDialog.FileName);
 
-                        // Use synchronous Speak() here so the file finishes writing completely 
-                        // before the 'using' block disposes the synthesizer instance
                         fileSynth.Speak(txtInput.Text);
 
-                        // Reset output stream just as good practice
                         fileSynth.SetOutputToNull();
                     }
 
@@ -117,6 +116,43 @@ namespace text_to_speech_csharp
         private void btnRefresh_Click(object sender, EventArgs e)
         {
             btnSpeak_Click(sender, e);
+        }
+
+        private void LoadInstalledVoices()
+        {
+            cmbVoices.Items.Clear();
+
+            // Fetch installed voices from the system
+            foreach (InstalledVoice voice in synth.GetInstalledVoices())
+            {
+                VoiceInfo info = voice.VoiceInfo;
+                if (voice.Enabled)
+                {
+                    cmbVoices.Items.Add(info.Name);
+                }
+            }
+
+            // Set default selected item to the first voice found
+            if (cmbVoices.Items.Count > 0)
+            {
+                cmbVoices.SelectedIndex = 0;
+            }
+            else
+            {
+                MessageBox.Show("No installed speech voices were found on this system.",
+                                "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void cmbVoices_SelectedIndexChanged_1(object sender, EventArgs e)
+        {
+            if (cmbVoices.SelectedItem != null)
+            {
+                string voiceName = cmbVoices.SelectedItem.ToString();
+
+                // Set the active voice for playback
+                synth.SelectVoice(voiceName);
+            }
         }
     }
 }

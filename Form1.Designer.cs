@@ -39,6 +39,7 @@ namespace text_to_speech_csharp
             label1 = new Label();
             btnRefresh = new Button();
             listView1 = new ListView();
+            cmbVoices = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)trackSpeed).BeginInit();
             SuspendLayout();
             // 
@@ -122,7 +123,7 @@ namespace text_to_speech_csharp
             // 
             // btnRefresh
             // 
-            btnRefresh.Location = new Point(822, 58);
+            btnRefresh.Location = new Point(917, 59);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(94, 56);
             btnRefresh.TabIndex = 9;
@@ -132,17 +133,28 @@ namespace text_to_speech_csharp
             // 
             // listView1
             // 
-            listView1.Location = new Point(602, 127);
+            listView1.Location = new Point(602, 171);
             listView1.Name = "listView1";
             listView1.Size = new Size(202, 203);
             listView1.TabIndex = 10;
             listView1.UseCompatibleStateImageBehavior = false;
+            // 
+            // cmbVoices
+            // 
+            cmbVoices.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbVoices.FormattingEnabled = true;
+            cmbVoices.Location = new Point(602, 126);
+            cmbVoices.Name = "cmbVoices";
+            cmbVoices.Size = new Size(202, 28);
+            cmbVoices.TabIndex = 11;
+            cmbVoices.SelectedIndexChanged += cmbVoices_SelectedIndexChanged_1;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1085, 539);
+            Controls.Add(cmbVoices);
             Controls.Add(listView1);
             Controls.Add(btnRefresh);
             Controls.Add(label1);
@@ -176,5 +188,6 @@ namespace text_to_speech_csharp
         private Label label1;
         private Button btnRefresh;
         private ListView listView1;
+        private ComboBox cmbVoices;
     }
 }
